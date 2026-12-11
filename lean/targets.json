@@ -24,6 +24,30 @@
           "value": "此问考察普通支配多项式能实现哪些有限伽罗瓦群。原文已解决阶数不超过六的偶数阶情形，并询问所有偶数阶的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The least positive even group order is two. The empty graph has just the empty dominating set and gives the constant polynomial one with trivial Galois group, so it contributes no witness to any group of even order.",
+        "correspondence": {
+          "conclusion": "For every input group satisfying the even order condition there is a witness graph whose entire domination polynomial has splitting field Galois group isomorphic to the input group.",
+          "correspondence": "Finite vertex sets can be labeled by initial segments of the natural numbers. Lean filters all subsets by the source neighbor condition and assigns one monomial per dominating set, which gives the coefficients specified on page 9. The multiplicative equivalence expresses the abstract group isomorphism.",
+          "definitions": "Page 1 defines the Galois group of a polynomial over the rationals via its splitting field. Page 9 defines a dominating set by the neighbor condition outside the set and counts such sets by cardinality.",
+          "hypotheses": "The input is an arbitrary finite group of even order. The witness is a finite simple graph with connectivity unrestricted. Coefficients and splitting fields use the rational base field.",
+          "reviewer": "site-review-od1lXulpBPHFgmUk_aSQ0m84Xlf3hy3PZIVSZ5SzaK8",
+          "scope": "The first sentence of Question 3 fixes the target. Its second sentence adds connectivity as a separately stated question. Corollary 6.2 supplies cases of even order through six, and the later discussion of individual irreducible factors concerns separate questions.",
+          "source_statement": "The first sentence of Question 3 on page 15 of the fixed preprint asks whether every finite group of even order is realizable as the Galois group of a domination polynomial."
+        },
+        "dependencies": "The mathematical reading depends on the splitting field convention on page 1 and the domination polynomial definition on page 9. The Lean target imports Mathlib for finite sets, simple graphs, rational polynomials, and their Galois groups.",
+        "domains": "The group quantifier represents all finite group isomorphism types because any finite carrier can be relabeled on an initial segment of the natural numbers. The graph vertices are similarly relabeled and polynomial coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "89c6dc44222587228cb1d86166e6446cd1ef5c62b215b10d35e86e92bb5b861b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e5f498f3cccf0ac7a6f5f57b187e41cf019659dda0932e602653d0bb8ecb010"
+        },
+        "nonvacuity": "Finite groups of order two meet the premise, and the full vertex set dominates any witness graph. The paper supplies realizations through order six and poses the all-orders question.",
+        "preparer": "site-publication-c8a6edd8a4390f74c5116b05e7f9cf4d06ba9acd",
+        "reviewer": "site-review-od1lXulpBPHFgmUk_aSQ0m84Xlf3hy3PZIVSZ5SzaK8",
+        "source_sha256": "eb098a1e87f3a981a66a5feeef64e573bbdf5a7dba431f889fdea199ff92ba68",
+        "target_digest": "519a4020a0380b94735cdd88d5b749fc6420c61c7bb0a76a7761a64bce3867e7"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "c8a6edd8a4390f74c5116b05e7f9cf4d06ba9acd",
         "sha256": "eb098a1e87f3a981a66a5feeef64e573bbdf5a7dba431f889fdea199ff92ba68"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "519a4020a0380b94735cdd88d5b749fc6420c61c7bb0a76a7761a64bce3867e7"
     }
   }
