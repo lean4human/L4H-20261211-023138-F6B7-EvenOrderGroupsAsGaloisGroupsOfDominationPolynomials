@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite group $\\Gamma$ of even order",
+      "id": "even-order-finite-group",
+      "lean_fragment": "∀ (Γ : Type) [Group Γ] [Finite Γ], Even (Nat.card Γ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite simple graph $G$",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ dominates $G$ if every vertex outside $S$ has a neighbor in $S$.",
+      "id": "dominating-set",
+      "lean_fragment": "(fun S => ∀ v : Fin n, v ∉ S → ∃ w ∈ S, G.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ dominates }G}} x^{|S|}.$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "let D : Polynomial ℚ :=\n          Finset.sum\n            ((Finset.univ : Finset (Fin n)).powerset.filter\n              (fun S => ∀ v : Fin n, v ∉ S → ∃ w ∈ S, G.Adj v w))\n            (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field over $\\mathbb{Q}$ of the entire domination polynomial $D(G,x)$?",
+      "id": "splitting-field-galois-group",
+      "lean_fragment": "Nonempty (Γ ≃* D.Gal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8a6edd8a4390f74c5116b05e7f9cf4d06ba9acd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the proposition that every finite group of even order is isomorphic to the Galois group over the rationals of the entire domination polynomial of some finite simple graph. It leaves connectivity unrestricted as in the first sentence.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno pose the question in the first sentence of Question 3, Section 5, of their 2026 preprint. Their Corollary 6.2 establishes connected realizations for all even orders up to six.",
+      "motivation": "The inverse Galois problem for domination polynomials asks which finite groups can arise from the splitting fields of polynomials built by counting dominating sets. This question asks whether all finite groups of even order arise this way.",
+      "statement": "For every finite group $\\Gamma$ of even order, does there exist a finite simple graph $G$ such that $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field over $\\mathbb{Q}$ of the entire domination polynomial $D(G,x)$?",
+      "title": "Even-order groups as Galois groups of domination polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定原问题的肯定命题。对任意偶数阶有限群，存在有限简单图，使整个支配多项式在有理数上的分裂域的伽罗瓦群与该群同构。图的连通性不受限制。",
+      "credit": "José Luis Cosme-Álvarez 和 Adrián Zenteno 在 2026 年预印本第五节问题三的第一句提出此问。两位作者在推论 6.2中给出了阶数不超过六的全部偶数阶有限群的连通图实现。",
+      "motivation": "支配多项式的逆伽罗瓦问题考察通过计数支配集得到的多项式，其分裂域能够实现哪些有限群。本题询问是否能以这种方式实现所有偶数阶有限群。",
+      "statement": "对每个偶数阶有限群 $\\Gamma$，是否都存在一个有限简单图 $G$，使得 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$？这里 $L_G$ 是整个支配多项式 $D(G,x)$ 在 $\\mathbb{Q}$ 上的分裂域。",
+      "title": "偶数阶有限群能否实现为支配多项式的伽罗瓦群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023138-F6B7-EvenOrderGroupsAsGaloisGroupsOfDominationPolynomials",
+  "review_scope": {
+    "boundary_cases": "The least positive even group order is two. The empty graph has just the empty dominating set and gives the constant polynomial one with trivial Galois group, so it contributes no witness to any group of even order.",
+    "correspondence": {
+      "conclusion": "For every input group satisfying the even order condition there is a witness graph whose entire domination polynomial has splitting field Galois group isomorphic to the input group.",
+      "correspondence": "Finite vertex sets can be labeled by initial segments of the natural numbers. Lean filters all subsets by the source neighbor condition and assigns one monomial per dominating set, which gives the coefficients specified on page 9. The multiplicative equivalence expresses the abstract group isomorphism.",
+      "definitions": "Page 1 defines the Galois group of a polynomial over the rationals via its splitting field. Page 9 defines a dominating set by the neighbor condition outside the set and counts such sets by cardinality.",
+      "hypotheses": "The input is an arbitrary finite group of even order. The witness is a finite simple graph with connectivity unrestricted. Coefficients and splitting fields use the rational base field.",
+      "reviewer": "site-review-od1lXulpBPHFgmUk_aSQ0m84Xlf3hy3PZIVSZ5SzaK8",
+      "scope": "The first sentence of Question 3 fixes the target. Its second sentence adds connectivity as a separately stated question. Corollary 6.2 supplies cases of even order through six, and the later discussion of individual irreducible factors concerns separate questions.",
+      "source_statement": "The first sentence of Question 3 on page 15 of the fixed preprint asks whether every finite group of even order is realizable as the Galois group of a domination polynomial."
+    },
+    "dependencies": "The mathematical reading depends on the splitting field convention on page 1 and the domination polynomial definition on page 9. The Lean target imports Mathlib for finite sets, simple graphs, rational polynomials, and their Galois groups.",
+    "domains": "The group quantifier represents all finite group isomorphism types because any finite carrier can be relabeled on an initial segment of the natural numbers. The graph vertices are similarly relabeled and polynomial coefficients are rational.",
+    "nonvacuity": "Finite groups of order two meet the premise, and the full vertex set dominates any witness graph. The paper supplies realizations through order six and poses the all-orders question.",
+    "preparer": "site-publication-c8a6edd8a4390f74c5116b05e7f9cf4d06ba9acd",
+    "reviewer": "site-review-od1lXulpBPHFgmUk_aSQ0m84Xlf3hy3PZIVSZ5SzaK8",
+    "source_sha256": "eb098a1e87f3a981a66a5feeef64e573bbdf5a7dba431f889fdea199ff92ba68",
+    "target_digest": "519a4020a0380b94735cdd88d5b749fc6420c61c7bb0a76a7761a64bce3867e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 5, Question 3, first sentence, page 15.",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno pose the question in their 2026 preprint. The same paper proves connected realizability for every finite group of even order at most six.",
+    "revision": "c8a6edd8a4390f74c5116b05e7f9cf4d06ba9acd",
+    "sha256": "eb098a1e87f3a981a66a5feeef64e573bbdf5a7dba431f889fdea199ff92ba68"
+  },
+  "source_digest": "eb098a1e87f3a981a66a5feeef64e573bbdf5a7dba431f889fdea199ff92ba68",
+  "sources": {
+    "README.md": {
+      "sha256": "eb098a1e87f3a981a66a5feeef64e573bbdf5a7dba431f889fdea199ff92ba68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (Γ : Type) [Group Γ] [Finite Γ], Even (Nat.card Γ) →\n      ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        let D : Polynomial ℚ :=\n          Finset.sum\n            ((Finset.univ : Finset (Fin n)).powerset.filter\n              (fun S => ∀ v : Fin n, v ∉ S → ∃ w ∈ S, G.Adj v w))\n            (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n        Nonempty (Γ ≃* D.Gal)\n",
+    "state": "preparing",
+    "target_digest": "519a4020a0380b94735cdd88d5b749fc6420c61c7bb0a76a7761a64bce3867e7"
+  },
+  "target_id": "proposition"
+}
