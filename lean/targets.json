@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023138-F6B7-EvenOrderGroupsAsGaloisGroupsOfDominationPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite group $\\Gamma$ of even order, does there exist a finite simple graph $G$ such that $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field over $\\mathbb{Q}$ of the entire domination polynomial $D(G,x)$?",
+          "title": "Even-order groups as Galois groups of domination polynomials",
+          "value": "The question asks how broadly ordinary domination polynomials can realize finite Galois groups. The source establishes the even-order cases through order six and asks about all even orders."
+        },
+        "zh": {
+          "statement": "对每个偶数阶有限群 $\\Gamma$，是否都存在一个有限简单图 $G$，使得 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$？这里 $L_G$ 是整个支配多项式 $D(G,x)$ 在 $\\mathbb{Q}$ 上的分裂域。",
+          "title": "偶数阶有限群能否实现为支配多项式的伽罗瓦群",
+          "value": "此问考察普通支配多项式能实现哪些有限伽罗瓦群。原文已解决阶数不超过六的偶数阶情形，并询问所有偶数阶的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 5, Question 3, first sentence, page 15.",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno pose the question in their 2026 preprint. The same paper proves connected realizability for every finite group of even order at most six.",
+        "revision": "c8a6edd8a4390f74c5116b05e7f9cf4d06ba9acd",
+        "sha256": "eb098a1e87f3a981a66a5feeef64e573bbdf5a7dba431f889fdea199ff92ba68"
+      },
+      "state": "preparing",
+      "target_digest": "519a4020a0380b94735cdd88d5b749fc6420c61c7bb0a76a7761a64bce3867e7"
+    }
+  }
 }
